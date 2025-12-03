@@ -1,0 +1,11 @@
+apiVersion: scheduling.k8s.io/v1alpha1
+kind: Workload
+metadata:
+  name: demo-workload
+  namespace: gang-demo
+spec:
+  podGroups:
+  - name: workers
+    policy:
+      gang:
+        minCount: 3

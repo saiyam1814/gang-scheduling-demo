@@ -1,0 +1,28 @@
+cat > kind-gang-demo.yaml << 'EOF'
+kind: Cluster
+apiVersion: kind.x-k8s.io/v1alpha4
+name: kind-1-35-gang
+nodes:
+- role: control-plane
+  image: kindest/node:v1.35.0-beta.0
+  kubeadmConfigPatches:
+  - |
+    apiVersion: kubeadm.k8s.io/v1beta3
+    kind: ClusterConfiguration
+    kubernetesVersion: v1.35.0-beta.0
+    apiServer:
+      extraArgs:
+        feature-gates: "GenericWorkload=true"
+        runtime-config: "scheduling.k8s.io/v1alpha1=true"
+    scheduler:
+      extraArgs:
+        feature-gates: "GenericWorkload=true,GangScheduling=true,OpportunisticBatching=true"
+    controllerManager:
+      extraArgs:
+        feature-gates: "GenericWorkload=true"
+- role: worker
+  image: kindest/node:v1.35.0-beta.0
+- role: worker
+  image: kindest/node:v1.35.0-beta.0
+EOF
+
